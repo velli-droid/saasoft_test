@@ -1,5 +1,6 @@
 export interface AccountItem {
-    label?: string;
+    id: number;
+    labels?: string;
     type: AccountType;
     login: string;
     password: string | null;
