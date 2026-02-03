@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+    --breakpoint-*: initial;
+    --breakpoint-sm: 480px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1200px;
+}
+
+@utility container {
+    padding: 0 1rem;
+    margin: 0 auto;
+
+    @variant lg {
+        max-width: 1232px;
+    }
+}
