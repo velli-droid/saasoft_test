@@ -2,12 +2,22 @@
 import { NDataTable } from 'naive-ui';
 import useAccountsTable from './hooks/useAccountsTable';
 import AccountsTableEmpty from './UI/TableEmpty.vue';
-const { columns, data } = useAccountsTable();
+import { onMounted } from 'vue';
+const { columns, accounts, savedAccounts } = useAccountsTable();
+
+onMounted(() => {
+    accounts.value = savedAccounts.value;
+});
 </script>
 
 <template>
     <div class="container">
-        <NDataTable size="small" :data="data" :columns="columns">
+        <NDataTable
+            size="small"
+            :data="accounts"
+            :columns="columns"
+            :row-key="(data) => data.id"
+        >
             <template #empty>
                 <AccountsTableEmpty />
             </template>

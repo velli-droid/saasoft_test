@@ -1,6 +1,8 @@
 import type { DataTableColumns } from 'naive-ui';
 import { h } from 'vue';
-import { AccountType, type AccountItem } from '@/models';
+import { storeToRefs } from 'pinia';
+import { useAccountsStore } from '@/store/accounts';
+import { AccountType, type AccountTableRow } from '@/models/accounts';
 import ActionsBtns from '../UI/ActionsBtns.vue';
 import LabelsInput from '../UI/LabelsInput.vue';
 import PasswordInput from '../UI/PasswordInput.vue';
@@ -8,56 +10,52 @@ import LoginInput from '../UI/LoginInput.vue';
 import TypeSelect from '../UI/TypeSelect.vue';
 
 export default function useAccountsTable() {
-    const columns: DataTableColumns<AccountItem> = [
+    const store = useAccountsStore();
+    const { accounts, savedAccounts } = storeToRefs(store);
+
+    const columns: DataTableColumns<AccountTableRow> = [
         {
             title: 'Метки',
             key: 'labels',
-            render: (rowData) => {
-                return h(LabelsInput, { labels: rowData.labels ?? '' });
+            width: 350,
+            render: (data) => {
+                return h(LabelsInput, { accountData: data });
             },
         },
         {
             title: 'Тип записи',
             key: 'type',
-            render: (rowData) => {
-                return h(TypeSelect, { activeType: rowData.type });
+            width: 150,
+            render: (data) => {
+                return h(TypeSelect, { accountData: data });
             },
         },
         {
             title: 'Логин',
             key: 'login',
-            render: (rowData) => {
-                return h(LoginInput, { login: rowData.login });
+            width: 300,
+            render: (data) => {
+                return h(LoginInput, { accountData: data });
             },
-            colSpan: (rowData) => (rowData.type === AccountType.LOCAL ? 1 : 2),
+            colSpan: (data) => (data.type === AccountType.LOCAL ? 1 : 2),
         },
         {
             title: 'Пароль',
             key: 'password',
-            render: (rowData) => {
-                return h(PasswordInput, { password: rowData.password });
+
+            render: (data) => {
+                return h(PasswordInput, { accountData: data });
             },
         },
         {
-            title: 'Действия',
-            width: 100,
+            width: 50,
             align: 'right',
             key: 'actions',
-            render: (rowData) => {
-                return h(ActionsBtns, { rowId: rowData.id });
+            render: (data) => {
+                return h(ActionsBtns, { rowId: data.id });
             },
         },
     ];
 
-    const data: AccountItem[] = [
-        {
-            id: 0,
-            labels: '',
-            type: AccountType.LOCAL,
-            login: '',
-            password: '',
-        },
-    ];
-
-    return { columns, data };
+    return { columns, accounts, savedAccounts };
 }

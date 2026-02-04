@@ -1,14 +1,26 @@
 <script setup lang="ts">
-import { NAlert, NButton, NIcon } from 'naive-ui';
+import { NAlert, NButton, NH1, NIcon } from 'naive-ui';
 import PlusIcon from '@/components/Icons/PlusIcon.vue';
+import { useAccountsStore } from '@/store/accounts';
+
+const store = useAccountsStore();
+const { addAccount } = store;
 </script>
 
 <template>
     <div class="py-4">
         <div class="container">
             <div class="flex items-center justify-between gap-4 mb-4">
-                <h1 class="text-4xl font-bold">Учетные записи</h1>
-                <NButton type="primary" icon-placement="left">
+                <NH1 class="text-4xl font-bold">Учетные записи</NH1>
+                <NButton
+                    type="primary"
+                    icon-placement="left"
+                    @click="
+                        () => {
+                            addAccount();
+                        }
+                    "
+                >
                     <template #icon>
                         <NIcon :component="PlusIcon" />
                     </template>
@@ -17,8 +29,8 @@ import PlusIcon from '@/components/Icons/PlusIcon.vue';
             </div>
             <NAlert type="info">
                 <span class="font-medium">
-                    Для указания нескольких меток для одной пары логин/пароль
-                    используйте разделитель ;
+                    Чтобы указать несколько меток для одной записи, используйте
+                    разделитель ;
                 </span>
             </NAlert>
         </div>

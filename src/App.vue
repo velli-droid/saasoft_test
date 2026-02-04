@@ -7,7 +7,7 @@ import { AccountsRoot, PageHeader } from './components';
     <NConfigProvider>
         <div class="flex flex-col min-h-screen">
             <PageHeader />
-            <AccountsRoot class="grow" />
+            <AccountsRoot class="grow pb-4" />
         </div>
     </NConfigProvider>
 </template>

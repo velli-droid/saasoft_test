@@ -1,19 +1,40 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { NInput } from 'naive-ui';
+import type { Account } from '@/models/accounts';
+import { useAccountsStore } from '@/store/accounts';
+import parseLabels from '@/utils/parseLabels';
+import { ref } from 'vue';
 
 interface LabelsInputProps {
-    labels: string;
+    accountData: Account;
 }
 
-const { labels } = defineProps<LabelsInputProps>();
+const { accountData } = defineProps<LabelsInputProps>();
+
+const store = useAccountsStore();
+const { updateAccount } = store;
+
+const labelsString = computed(() => {
+    return accountData.labels.map((i) => i.text).join(';');
+});
+const inputValue = ref<string>(labelsString.value);
+
+const inputBlurHandler = () => {
+    updateAccount(accountData.id, {
+        ...accountData,
+        labels: parseLabels(inputValue.value),
+    });
+};
 </script>
 
 <template>
     <NInput
-        class="w-full"
+        v-model:value="inputValue"
         type="text"
         size="small"
         placeholder="Добавьте метки"
-        :default-value="labels"
+        :maxlength="50"
+        @blur="inputBlurHandler"
     />
 </template>
