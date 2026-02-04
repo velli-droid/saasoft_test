@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { NInput } from 'naive-ui';
 import type { Account } from '@/models/accounts';
 import { useAccountsStore } from '@/store/accounts';
 import parseLabels from '@/utils/parseLabels';
-import { ref } from 'vue';
 
 interface LabelsInputProps {
     accountData: Account;

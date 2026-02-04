@@ -14,9 +14,6 @@ const store = useAccountsStore();
 const { updateAccount } = store;
 
 const inputValue = ref<string>(accountData.login);
-const errorString = computed(() => {
-    return accountData.errors?.login ?? '';
-});
 
 const inputBlurHandler = () => {
     updateAccount(accountData.id, {
@@ -35,7 +32,7 @@ const inputBlurHandler = () => {
             size="small"
             placeholder="Введите логин"
             :maxlength="100"
-            :status="errorString ? 'error' : undefined"
+            :status="accountData.errors?.login ? 'error' : undefined"
             @blur="inputBlurHandler"
         />
     </div>

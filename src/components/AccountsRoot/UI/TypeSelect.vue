@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { AccountType, type Account } from '@/models/accounts';
 import { NSelect } from 'naive-ui';
+import { AccountType, type Account } from '@/models/accounts';
 import { useAccountsStore } from '@/store/accounts';
 
 interface TypeSelectProps {

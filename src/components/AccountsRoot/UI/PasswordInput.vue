@@ -15,10 +15,6 @@ const { updateAccount } = store;
 
 const inputValue = ref<string>(accountData.password ?? '');
 
-const errorString = computed(() => {
-    return accountData.errors?.password ?? '';
-});
-
 const inputBlurHandler = () => {
     updateAccount(accountData.id, {
         ...accountData,
@@ -36,7 +32,7 @@ const inputBlurHandler = () => {
         show-password-on="mousedown"
         placeholder="Введите пароль"
         :maxlength="100"
-        :status="errorString ? 'error' : undefined"
+        :status="accountData.errors?.password ? 'error' : undefined"
         @blur="inputBlurHandler"
     />
 </template>

@@ -1,8 +1,8 @@
 import { ref, watch } from 'vue';
 import { defineStore } from 'pinia';
-import { AccountType, type Account } from '@/models/accounts';
-import generateUUID from '@/utils/generateUUID';
+import { type Account } from '@/models/accounts';
 import validateAccount from '@/utils/validateAccount';
+import createNewAccount from '@/utils/createNewAccount';
 
 export const useAccountsStore = defineStore(
     'accounts',
@@ -21,14 +21,8 @@ export const useAccountsStore = defineStore(
         );
 
         function addAccount() {
-            accounts.value.push({
-                id: generateUUID(),
-                labels: [],
-                type: AccountType.LDAP,
-                login: '',
-                password: null,
-                errors: {},
-            });
+            const newAccount = createNewAccount();
+            accounts.value = [...accounts.value, newAccount];
         }
 
         function updateAccount(id: string, updatedAccount: Account) {

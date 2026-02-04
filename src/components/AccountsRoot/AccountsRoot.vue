@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { onMounted } from 'vue';
 import { NDataTable } from 'naive-ui';
 import useAccountsTable from './hooks/useAccountsTable';
 import AccountsTableEmpty from './UI/TableEmpty.vue';
-import { onMounted } from 'vue';
+
 const { columns, accounts, savedAccounts } = useAccountsTable();
 
 onMounted(() => {
-    accounts.value = savedAccounts.value;
+    accounts.value = [...savedAccounts.value];
 });
 </script>
 

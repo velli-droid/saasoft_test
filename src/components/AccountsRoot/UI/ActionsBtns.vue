@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import TrashIcon from '@/components/Icons/TrashIcon.vue';
+import { useAccountsStore } from '@/store/accounts';
 import { NButton, NIcon } from 'naive-ui';
-import { useAccountsStore } from '../../../store/accounts';
 
 interface ActionsBtnsProps {
     rowId: string;
